@@ -1,4 +1,4 @@
-using PanBilecik.Client.Pages;
+﻿using PanBilecik.Client.Pages;
 using PanBilecik.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();
 builder.Services.AddControllers();
+builder.Services.AddSingleton<PanBilecik.Features.Events.EventStore>();
 
 var app = builder.Build();
 
@@ -33,3 +34,4 @@ app.MapRazorComponents<App>()
     .AddAdditionalAssemblies(typeof(PanBilecik.Client._Imports).Assembly);
 
 app.Run();
+
