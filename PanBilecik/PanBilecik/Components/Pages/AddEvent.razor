@@ -1,0 +1,107 @@
+﻿@page "/events/add"
+@using PanBilecik.Features.Events
+@inject EventStore Events
+
+<PageTitle>Dodaj wydarzenie</PageTitle>
+
+<h1>Dodaj wydarzenie</h1>
+
+<p>Wprowadź informacje o wydarzeniu i dostępnych biletach.</p>
+
+<div class="row">
+    <div class="col-md-8">
+        <EditForm Model="Model"
+                  FormName="add-event"
+                  OnValidSubmit="Save">
+
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" />
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Nazwa wydarzenia</label>
+                <InputText id="name"
+                           class="form-control"
+                           @bind-Value="Model!.Name" />
+            </div>
+
+            <div class="mb-3">
+                <label for="place" class="form-label">Miejsce</label>
+                <InputText id="place"
+                           class="form-control"
+                           @bind-Value="Model!.Place" />
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">Data i godzina</label>
+                <InputDate id="date"
+                           class="form-control"
+                           Type="InputDateType.DateTimeLocal"
+                           @bind-Value="Model!.Date" />
+            </div>
+
+            <div class="mb-3">
+                <label for="price" class="form-label">Cena biletu (PLN)</label>
+                <InputNumber id="price"
+                             class="form-control"
+                             min="0"
+                             step="0.01"
+                             @bind-Value="Model!.Price" />
+            </div>
+
+            <div class="mb-3">
+                <label for="tickets" class="form-label">Liczba biletów</label>
+                <InputNumber id="tickets"
+                             class="form-control"
+                             min="1"
+                             @bind-Value="Model!.TicketCount" />
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Opis wydarzenia</label>
+                <InputTextArea id="description"
+                               class="form-control"
+                               rows="4"
+                               @bind-Value="Model!.Description" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Dodaj wydarzenie
+            </button>
+        </EditForm>
+
+        @if (_saved)
+        {
+            <div class="alert alert-success mt-3" role="status">
+                Wydarzenie zostało pomyślnie dodane.
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private EventForm? Model { get; set; }
+
+    protected override void OnInitialized() => Model ??= new();
+
+    private bool _saved;
+
+    private void Save()
+    {
+        var entry = new EventEntry(
+            Guid.NewGuid(),
+            Model!.Name!.Trim(),
+            Model!.Place!.Trim(),
+            Model!.Date!.Value,
+            Model!.Price!.Value,
+            Model!.TicketCount!.Value,
+            Model!.Description?.Trim() ?? string.Empty
+        );
+
+        Events.Add(entry);
+
+        _saved = true;
+        Model = new EventForm();
+    }
+}
+
