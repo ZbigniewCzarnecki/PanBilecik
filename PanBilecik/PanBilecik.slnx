@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="PanBilecik.Client/PanBilecik.Client.csproj" />
+  <Project Path="PanBilecik.Tests/PanBilecik.Tests.csproj" />
   <Project Path="PanBilecik/PanBilecik.csproj" />
 </Solution>
