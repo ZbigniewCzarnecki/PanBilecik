@@ -1,0 +1,49 @@
+@page "/events/{Id:guid}"
+@using PanBilecik.Features.Events
+@inject EventStore Events
+
+@if (_event is null)
+{
+    <PageTitle>Nie znaleziono wydarzenia</PageTitle>
+    <h1>Nie znaleziono wydarzenia</h1>
+    <p>Takie wydarzenie nie istnieje albo zostało usunięte.</p>
+}
+else
+{
+    <PageTitle>@_event.Name</PageTitle>
+
+    <h1>@_event.Name</h1>
+
+    <dl class="row">
+        <dt class="col-sm-3">Adres</dt>
+        <dd class="col-sm-9">@_event.Place</dd>
+
+        <dt class="col-sm-3">Data i godzina</dt>
+        <dd class="col-sm-9">@_event.Date.ToString("dd.MM.yyyy HH:mm")</dd>
+
+        <dt class="col-sm-3">Cena</dt>
+        <dd class="col-sm-9">@_event.Price.ToString("0.00") zł</dd>
+
+        <dt class="col-sm-3">Wolne bilety</dt>
+        <dd class="col-sm-9">@_event.TicketCount</dd>
+    </dl>
+
+    <p>@_event.Description</p>
+
+    @if (_event.IsSoldOut)
+    {
+        <p class="text-danger fw-bold">Wyprzedane</p>
+    }
+
+    @* Przycisk na razie nic nie robi, zakup dochodzi w sprincie 2 (H4). *@
+    <button type="button" class="btn btn-primary" disabled="@_event.IsSoldOut">Kup</button>
+}
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private EventEntry? _event;
+
+    protected override void OnParametersSet() => _event = Events.GetById(Id);
+}

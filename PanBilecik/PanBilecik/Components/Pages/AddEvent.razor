@@ -69,10 +69,11 @@
             </button>
         </EditForm>
 
-        @if (_saved)
+        @if (_savedId is Guid savedId)
         {
             <div class="alert alert-success mt-3" role="status">
                 Wydarzenie zostało pomyślnie dodane.
+                <a href="events/@savedId">Zobacz wydarzenie</a>
             </div>
         }
     </div>
@@ -84,7 +85,7 @@
 
     protected override void OnInitialized() => Model ??= new();
 
-    private bool _saved;
+    private Guid? _savedId;
 
     private void Save()
     {
@@ -100,7 +101,7 @@
 
         Events.Add(entry);
 
-        _saved = true;
+        _savedId = entry.Id;
         Model = new EventForm();
     }
 }

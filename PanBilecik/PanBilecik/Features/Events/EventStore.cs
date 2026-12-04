@@ -8,7 +8,11 @@ public record EventEntry(
     decimal Price,
     int TicketCount,
     string Description
-);
+)
+{
+    // Na razie TicketCount to liczba wolnych biletów; zakup (H4) będzie ją zmniejszał.
+    public bool IsSoldOut => TicketCount <= 0;
+}
 
 public class EventStore
 {
@@ -20,6 +24,14 @@ public class EventStore
         lock (_lock)
         {
             _events.Add(entry);
+        }
+    }
+
+    public EventEntry? GetById(Guid id)
+    {
+        lock (_lock)
+        {
+            return _events.FirstOrDefault(e => e.Id == id);
         }
     }
 
