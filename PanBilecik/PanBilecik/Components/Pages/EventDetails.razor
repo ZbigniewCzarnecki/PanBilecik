@@ -12,31 +12,36 @@ else
 {
     <PageTitle>@_event.Name</PageTitle>
 
-    <h1>@_event.Name</h1>
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                <h1 class="mb-0">@_event.Name</h1>
+                @if (_event.IsSoldOut)
+                {
+                    <span class="badge bg-danger fs-6">Wyprzedane</span>
+                }
+            </div>
 
-    <dl class="row">
-        <dt class="col-sm-3">Adres</dt>
-        <dd class="col-sm-9">@_event.Place</dd>
+            <dl class="row mb-4">
+                <dt class="col-sm-3 text-secondary">Adres</dt>
+                <dd class="col-sm-9">@_event.Place</dd>
 
-        <dt class="col-sm-3">Data i godzina</dt>
-        <dd class="col-sm-9">@_event.Date.ToString("dd.MM.yyyy HH:mm")</dd>
+                <dt class="col-sm-3 text-secondary">Data i godzina</dt>
+                <dd class="col-sm-9">@_event.Date.ToString("dd.MM.yyyy HH:mm")</dd>
 
-        <dt class="col-sm-3">Cena</dt>
-        <dd class="col-sm-9">@_event.Price.ToString("0.00") zł</dd>
+                <dt class="col-sm-3 text-secondary">Cena</dt>
+                <dd class="col-sm-9 fs-5 fw-semibold">@_event.Price.ToString("0.00") zł</dd>
 
-        <dt class="col-sm-3">Wolne bilety</dt>
-        <dd class="col-sm-9">@_event.TicketCount</dd>
-    </dl>
+                <dt class="col-sm-3 text-secondary">Wolne bilety</dt>
+                <dd class="col-sm-9">@_event.TicketCount</dd>
+            </dl>
 
-    <p>@_event.Description</p>
+            <p class="lead fs-6 text-body-secondary">@_event.Description</p>
 
-    @if (_event.IsSoldOut)
-    {
-        <p class="text-danger fw-bold">Wyprzedane</p>
-    }
-
-    @* Przycisk na razie nic nie robi, zakup dochodzi w sprincie 2 (H4). *@
-    <button type="button" class="btn btn-primary" disabled="@_event.IsSoldOut">Kup</button>
+            @* Przycisk na razie nic nie robi, zakup dochodzi w sprincie 2 (H4). *@
+            <button type="button" class="btn btn-primary btn-lg px-4" disabled="@_event.IsSoldOut">Kup</button>
+        </div>
+    </div>
 }
 
 @code {

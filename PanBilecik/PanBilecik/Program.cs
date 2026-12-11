@@ -1,5 +1,4 @@
-﻿using PanBilecik.Client.Pages;
-using PanBilecik.Components;
+﻿using PanBilecik.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
