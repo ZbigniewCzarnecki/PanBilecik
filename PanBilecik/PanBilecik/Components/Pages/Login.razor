@@ -47,7 +47,7 @@
         var expectedPassword = Configuration["Login:Password"];
 
         _success = Model.Username == expectedUsername && Model.Password == expectedPassword;
-        _message = _success ? "Zalogowano." : "Nieprawidłowy login lub hasło.";
+        _message = _success ? "Zalogowano.." : "Nieprawidłowy login lub hasło.";
     }
 
     public class LoginModel
