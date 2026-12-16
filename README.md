@@ -106,7 +106,7 @@ git switch -c h2-szczegoly-wydarzenia
 Nazwy gałęzi zapisujemy małymi literami, bez spacji
 i polskich znaków. Poszczególne słowa oddzielamy myślnikami.
 
-Dla historyjek użytkownika stosujemy schemat `h<numer>-krotki-opis`.
+Dla historyjek użytkownika stosujemy schemat `h<numer>-krotki-opis-branch_zrodlowy`.
 
 Przykłady:
 
