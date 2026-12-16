@@ -110,9 +110,9 @@ Dla historyjek użytkownika stosujemy schemat `h<numer>-krotki-opis-branch_zrodl
 
 Przykłady:
 
-- `h1-lista-wydarzen`
-- `h2-szczegoly-wydarzenia`
-- `h3-dodawanie-wydarzenia`
+- `h1-lista-wydarzen_master`
+- `h2-szczegoly-wydarzenia_master`
+- `h3-dodawanie-wydarzenia_master`
 
 Dla pozostałych zadań stosujemy krótkie nazwy opisujące zakres pracy.
 
@@ -186,7 +186,7 @@ Po zakończeniu zadania tworzymy Pull Request na GitHubie.
 1. Wybieramy swoją gałąź oraz `master` jako gałąź docelową.
 2. Wpisujemy tytuł opisujący wykonane zadanie.
 3. W opisie przedstawiamy zakres zmian i sposób ich sprawdzenia.
-4. Powiązujemy Pull Request z odpowiednim issue, np. `Closes #10`.
+4. Powiązujemy Pull Request z odpowiednim issue.
 5. Wybieramy osobę odpowiedzialną za przegląd kodu.
 6. Przenosimy zadanie na tablicy do kolumny „Przegląd”.
 
