@@ -60,3 +60,8 @@ nunit-*.xml
 # Visual Studio: pliki IDE i ustawienia uzytkownika
 .vs/
 *.csproj.user
+
+# Lokalna baza SQLite
+*.db
+*.db-shm
+*.db-wal

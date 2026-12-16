@@ -1,4 +1,5 @@
-﻿using PanBilecik.Components;
+﻿using Microsoft.EntityFrameworkCore;
+using PanBilecik.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,9 +7,23 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();
 builder.Services.AddControllers();
+builder.Services.AddDbContextFactory<PanBilecik.Features.Events.EventDbContext>(options =>
+    options.UseMySQL(builder.Configuration.GetConnectionString("Default")!));
 builder.Services.AddSingleton<PanBilecik.Features.Events.EventStore>();
 
 var app = builder.Build();
+
+// Utworzenie bazy, zastosowanie migracji i seed przykładowych wydarzeń (tylko gdy tabela jest pusta).
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<PanBilecik.Features.Events.EventDbContext>();
+    db.Database.Migrate();
+    if (!db.Events.Any())
+    {
+        db.Events.AddRange(PanBilecik.Features.Events.EventSeed.Examples());
+        db.SaveChanges();
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

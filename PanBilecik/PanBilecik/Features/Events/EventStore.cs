@@ -1,4 +1,6 @@
-﻿namespace PanBilecik.Features.Events;
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace PanBilecik.Features.Events;
 
 public record EventEntry(
     Guid Id,
@@ -14,32 +16,24 @@ public record EventEntry(
     public bool IsSoldOut => TicketCount <= 0;
 }
 
-public class EventStore
+public class EventStore(IDbContextFactory<EventDbContext> factory)
 {
-    private readonly List<EventEntry> _events = new();
-    private readonly object _lock = new();
-
     public void Add(EventEntry entry)
     {
-        lock (_lock)
-        {
-            _events.Add(entry);
-        }
+        using var db = factory.CreateDbContext();
+        db.Events.Add(entry);
+        db.SaveChanges();
     }
 
     public EventEntry? GetById(Guid id)
     {
-        lock (_lock)
-        {
-            return _events.FirstOrDefault(e => e.Id == id);
-        }
+        using var db = factory.CreateDbContext();
+        return db.Events.AsNoTracking().FirstOrDefault(e => e.Id == id);
     }
 
     public IReadOnlyList<EventEntry> GetAll()
     {
-        lock (_lock)
-        {
-            return _events.ToArray();
-        }
+        using var db = factory.CreateDbContext();
+        return db.Events.AsNoTracking().ToArray();
     }
 }

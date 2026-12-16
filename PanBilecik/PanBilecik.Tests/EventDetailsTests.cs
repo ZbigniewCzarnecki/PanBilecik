@@ -46,7 +46,7 @@ public class EventDetailsTests
     [Fact]
     public void GetById_ReturnsAddedEvent_OrNullForUnknownId()
     {
-        var store = new EventStore();
+        var store = TestEventStore.Create();
         var ev = NewEvent(5);
         store.Add(ev);
 
@@ -57,7 +57,7 @@ public class EventDetailsTests
     [Fact]
     public void GetById_FindsEachExampleEvent()
     {
-        var store = new EventStore();
+        var store = TestEventStore.Create();
         var events = ExampleEvents();
         foreach (var ev in events)
         {
@@ -73,7 +73,7 @@ public class EventDetailsTests
     [Fact]
     public void GetAll_ReturnsExampleEventsInInsertionOrder()
     {
-        var store = new EventStore();
+        var store = TestEventStore.Create();
         var events = ExampleEvents();
         foreach (var ev in events)
         {
@@ -86,7 +86,7 @@ public class EventDetailsTests
     [Fact]
     public void GetAll_EmptyStore_ReturnsNoEvents()
     {
-        var store = new EventStore();
+        var store = TestEventStore.Create();
 
         Assert.Empty(store.GetAll());
     }
