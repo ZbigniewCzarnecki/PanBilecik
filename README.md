@@ -1,7 +1,7 @@
 # PanBilecik
 
 Platforma z biletami na wydarzenia kulturalne.
-Projekt realizowany przez zespół NoName5.
+Projekt realizowany przez zespĂłĹ‚ NoName5.
 
 ## Technologie
 
@@ -28,53 +28,53 @@ cd PanBilecik
 dotnet run --project PanBilecik/PanBilecik
 ```
 
-Aplikacja jest dostępna pod adresem http://localhost:5204.
+Aplikacja jest dostÄ™pna pod adresem http://localhost:5204.
 
-Projekt można również uruchomić w Visual Studio, otwierając plik
-`PanBilecik/PanBilecik.slnx` i ustawiając PanBilecik jako projekt startowy.
+Projekt moĹĽna rĂłwnieĹĽ uruchomiÄ‡ w Visual Studio, otwierajÄ…c plik
+`PanBilecik/PanBilecik.slnx` i ustawiajÄ…c PanBilecik jako projekt startowy.
 
-## Funkcjonalności
+## FunkcjonalnoĹ›ci
 
-### H1 - Lista nadchodzących wydarzeń
+### H1 - Lista nadchodzÄ…cych wydarzeĹ„
 
-Lista wydarzeń dostępna jest na stronie głównej oraz pod adresem `/events`.
+Lista wydarzeĹ„ dostÄ™pna jest na stronie gĹ‚Ăłwnej oraz pod adresem `/events`.
 
-- Wyświetlanie nazwy wydarzenia, daty, godziny, miejsca i ceny.
-- Sortowanie wydarzeń od najbliższego terminu.
-- Ukrywanie wydarzeń, które już się odbyły.
-- Przejście do szczegółów po kliknięciu nazwy wydarzenia.
+- WyĹ›wietlanie nazwy wydarzenia, daty, godziny, miejsca i ceny.
+- Sortowanie wydarzeĹ„ od najbliĹĽszego terminu.
+- Ukrywanie wydarzeĹ„, ktĂłre juĹĽ siÄ™ odbyĹ‚y.
+- PrzejĹ›cie do szczegĂłĹ‚Ăłw po klikniÄ™ciu nazwy wydarzenia.
 
-### H2 - Szczegóły wydarzenia
+### H2 - SzczegĂłĹ‚y wydarzenia
 
-Strona szczegółów dostępna jest pod adresem `/events/{id}`.
+Strona szczegĂłĹ‚Ăłw dostÄ™pna jest pod adresem `/events/{id}`.
 
-Użytkownik może sprawdzić opis wydarzenia, adres, datę, godzinę,
-cenę oraz liczbę dostępnych biletów.
+UĹĽytkownik moĹĽe sprawdziÄ‡ opis wydarzenia, adres, datÄ™, godzinÄ™,
+cenÄ™ oraz liczbÄ™ dostÄ™pnych biletĂłw.
 
-W przypadku braku wolnych biletów wyświetlany jest komunikat
-„Wyprzedane”, a przycisk „Kup” zostaje zablokowany.
+W przypadku braku wolnych biletĂłw wyĹ›wietlany jest komunikat
+â€žWyprzedaneâ€ť, a przycisk â€žKupâ€ť zostaje zablokowany.
 
 ### H3 - Organizator dodaje wydarzenie
 
-Formularz dodawania wydarzenia znajduje się pod adresem `/events/add`
+Formularz dodawania wydarzenia znajduje siÄ™ pod adresem `/events/add`
 oraz w menu nawigacyjnym aplikacji.
 
-Formularz sprawdza wymagane pola, datę, cenę i liczbę biletów.
-Nie można dodać wydarzenia z datą w przeszłości, ujemną ceną
-lub liczbą biletów mniejszą niż 1.
+Formularz sprawdza wymagane pola, datÄ™, cenÄ™ i liczbÄ™ biletĂłw.
+Nie moĹĽna dodaÄ‡ wydarzenia z datÄ… w przeszĹ‚oĹ›ci, ujemnÄ… cenÄ…
+lub liczbÄ… biletĂłw mniejszÄ… niĹĽ 1.
 
-Wydarzenia są przechowywane w pamięci aplikacji.
-Po ponownym uruchomieniu aplikacji dodane wydarzenia zostają usunięte.
+Wydarzenia sÄ… przechowywane w pamiÄ™ci aplikacji.
+Po ponownym uruchomieniu aplikacji dodane wydarzenia zostajÄ… usuniÄ™te.
 
-Dostęp do zapisanych wydarzeń zapewnia `EventStore.GetAll()`,
+DostÄ™p do zapisanych wydarzeĹ„ zapewnia `EventStore.GetAll()`,
 a do pojedynczego wydarzenia `EventStore.GetById()`.
 
 ## Testy jednostkowe
 
-Testy znajdują się w projekcie `PanBilecik.Tests`.
+Testy znajdujÄ… siÄ™ w projekcie `PanBilecik.Tests`.
 
-Aby je uruchomić, należy wykonać poniższą komendę
-w głównym katalogu repozytorium.
+Aby je uruchomiÄ‡, naleĹĽy wykonaÄ‡ poniĹĽszÄ… komendÄ™
+w gĹ‚Ăłwnym katalogu repozytorium.
 
 ```bash
 dotnet test PanBilecik/PanBilecik.Tests
@@ -82,76 +82,76 @@ dotnet test PanBilecik/PanBilecik.Tests
 
 ## Jak pracujemy z Gitem
 
-Główną gałęzią projektu jest `master`.
-Każde zadanie realizujemy na osobnej gałęzi.
-Zmiany trafiają do gałęzi głównej poprzez Pull Request.
+GĹ‚ĂłwnÄ… gaĹ‚Ä™ziÄ… projektu jest `master`.
+KaĹĽde zadanie realizujemy na osobnej gaĹ‚Ä™zi.
+Zmiany trafiajÄ… do gaĹ‚Ä™zi gĹ‚Ăłwnej poprzez Pull Request.
 
-### 1. Rozpoczęcie pracy
+### 1. RozpoczÄ™cie pracy
 
-Przed rozpoczęciem nowego zadania pobieramy aktualną wersję projektu.
+Przed rozpoczÄ™ciem nowego zadania pobieramy aktualnÄ… wersjÄ™ projektu.
 
 ```bash
 git switch master
 git pull
 ```
 
-Następnie tworzymy nową gałąź dla swojego zadania.
+NastÄ™pnie tworzymy nowÄ… gaĹ‚Ä…Ĺş dla swojego zadania.
 
 ```bash
 git switch -c h2-szczegoly-wydarzenia
 ```
 
-### 2. Nazewnictwo gałęzi
+### 2. Nazewnictwo gaĹ‚Ä™zi
 
-Nazwy gałęzi zapisujemy małymi literami, bez spacji
-i polskich znaków. Poszczególne słowa oddzielamy myślnikami.
+Nazwy gaĹ‚Ä™zi zapisujemy maĹ‚ymi literami, bez spacji
+i polskich znakĂłw. PoszczegĂłlne sĹ‚owa oddzielamy myĹ›lnikami.
 
-Dla historyjek użytkownika stosujemy schemat `h<numer>-krotki-opis-branch_zrodlowy`.
+Dla historyjek uĹĽytkownika stosujemy schemat `h<numer>-krotki-opis-branch_zrodlowy`.
 
-Przykłady:
+PrzykĹ‚ady:
 
 - `h1-lista-wydarzen_master`
 - `h2-szczegoly-wydarzenia_master`
 - `h3-dodawanie-wydarzenia_master`
 
-Dla pozostałych zadań stosujemy krótkie nazwy opisujące zakres pracy.
+Dla pozostaĹ‚ych zadaĹ„ stosujemy krĂłtkie nazwy opisujÄ…ce zakres pracy.
 
 - `zasady-git`
 - `testy-i-linter`
 - `dane-przykladowe`
 
-### 3. Opisy commitów
+### 3. Opisy commitĂłw
 
-Commity powinny być krótkie i jasno opisywać wprowadzone zmiany.
-Każdy commit powinien dotyczyć jednej logicznej zmiany.
+Commity powinny byÄ‡ krĂłtkie i jasno opisywaÄ‡ wprowadzone zmiany.
+KaĹĽdy commit powinien dotyczyÄ‡ jednej logicznej zmiany.
 
-W przypadku historyjek użytkownika opis rozpoczynamy od numeru historyjki.
+W przypadku historyjek uĹĽytkownika opis rozpoczynamy od numeru historyjki.
 
-Przykłady:
+PrzykĹ‚ady:
 
 ```bash
-git commit -m "H1: sortowanie wydarzeń po dacie"
-git commit -m "H2: dodanie widoku szczegółów wydarzenia"
+git commit -m "H1: sortowanie wydarzeĹ„ po dacie"
+git commit -m "H2: dodanie widoku szczegĂłĹ‚Ăłw wydarzenia"
 git commit -m "H3: walidacja formularza dodawania wydarzenia"
 ```
 
-W przypadku pozostałych zmian możemy stosować prefiksy:
+W przypadku pozostaĹ‚ych zmian moĹĽemy stosowaÄ‡ prefiksy:
 
-- `feat:` - nowa funkcjonalność
-- `fix:` - poprawa błędu
+- `feat:` - nowa funkcjonalnoĹ›Ä‡
+- `fix:` - poprawa bĹ‚Ä™du
 - `docs:` - zmiany w dokumentacji
-- `test:` - dodanie lub poprawa testów
-- `ui:` - zmiany w wyglądzie aplikacji
+- `test:` - dodanie lub poprawa testĂłw
+- `ui:` - zmiany w wyglÄ…dzie aplikacji
 
-Przykłady:
+PrzykĹ‚ady:
 
 ```bash
 git commit -m "docs: dodanie zasad pracy z Gitem"
 git commit -m "fix: poprawa walidacji ceny biletu"
-git commit -m "ui: odświeżenie wyglądu strony głównej"
+git commit -m "ui: odĹ›wieĹĽenie wyglÄ…du strony gĹ‚Ăłwnej"
 ```
 
-### 4. Wysyłanie zmian
+### 4. WysyĹ‚anie zmian
 
 Przed wykonaniem commita sprawdzamy zmienione pliki.
 
@@ -167,80 +167,80 @@ git add README.md
 git commit -m "docs: dodanie zasad pracy z Gitem"
 ```
 
-Przy pierwszym wysłaniu nowej gałęzi używamy komendy:
+Przy pierwszym wysĹ‚aniu nowej gaĹ‚Ä™zi uĹĽywamy komendy:
 
 ```bash
 git push -u origin zasady-git
 ```
 
-Przy kolejnych zmianach na tej samej gałęzi wystarczy:
+Przy kolejnych zmianach na tej samej gaĹ‚Ä™zi wystarczy:
 
 ```bash
 git push
 ```
 
-### 5. Pull Request i przegląd kodu
+### 5. Pull Request i przeglÄ…d kodu
 
-Po zakończeniu zadania tworzymy Pull Request na GitHubie.
+Po zakoĹ„czeniu zadania tworzymy Pull Request na GitHubie.
 
-1. Wybieramy swoją gałąź oraz `master` jako gałąź docelową.
-2. Wpisujemy tytuł opisujący wykonane zadanie.
-3. W opisie przedstawiamy zakres zmian i sposób ich sprawdzenia.
-4. Powiązujemy Pull Request z odpowiednim issue.
-5. Wybieramy osobę odpowiedzialną za przegląd kodu.
-6. Przenosimy zadanie na tablicy do kolumny „Przegląd”.
+1. Wybieramy swojÄ… gaĹ‚Ä…Ĺş oraz `master` jako gaĹ‚Ä…Ĺş docelowÄ….
+2. Wpisujemy tytuĹ‚ opisujÄ…cy wykonane zadanie.
+3. W opisie przedstawiamy zakres zmian i sposĂłb ich sprawdzenia.
+4. PowiÄ…zujemy Pull Request z odpowiednim issue.
+5. Wybieramy osobÄ™ odpowiedzialnÄ… za przeglÄ…d kodu.
+6. Przenosimy zadanie na tablicy do kolumny â€žPrzeglÄ…dâ€ť.
 
-Autor nie zatwierdza własnego Pull Requesta.
-Recenzent sprawdza zmiany, zgłasza ewentualne poprawki
-i po zatwierdzeniu scala gałąź z `master`.
+Autor nie zatwierdza wĹ‚asnego Pull Requesta.
+Recenzent sprawdza zmiany, zgĹ‚asza ewentualne poprawki
+i po zatwierdzeniu scala gaĹ‚Ä…Ĺş z `master`.
 
-Po scaleniu można usunąć gałąź zadania.
+Po scaleniu moĹĽna usunÄ…Ä‡ gaĹ‚Ä…Ĺş zadania.
 
-### 6. Rozwiązywanie konfliktów
+### 6. RozwiÄ…zywanie konfliktĂłw
 
-Jeżeli podczas pracy inna osoba wprowadziła zmiany w tych samych
-fragmentach pliku, może wystąpić konflikt.
+JeĹĽeli podczas pracy inna osoba wprowadziĹ‚a zmiany w tych samych
+fragmentach pliku, moĹĽe wystÄ…piÄ‡ konflikt.
 
-Na swojej gałęzi pobieramy aktualne zmiany z repozytorium.
+Na swojej gaĹ‚Ä™zi pobieramy aktualne zmiany z repozytorium.
 
 ```bash
 git fetch origin
 git merge origin/master
 ```
 
-Następnie:
+NastÄ™pnie:
 
-1. Otwieramy pliki, w których wystąpił konflikt.
-2. Ustalamy z drugą osobą, które zmiany należy zachować.
-3. Poprawiamy zawartość plików i usuwamy znaczniki konfliktu.
-4. Sprawdzamy poprawność działania projektu.
-5. Zapisujemy i wysyłamy rozwiązanie konfliktu.
+1. Otwieramy pliki, w ktĂłrych wystÄ…piĹ‚ konflikt.
+2. Ustalamy z drugÄ… osobÄ…, ktĂłre zmiany naleĹĽy zachowaÄ‡.
+3. Poprawiamy zawartoĹ›Ä‡ plikĂłw i usuwamy znaczniki konfliktu.
+4. Sprawdzamy poprawnoĹ›Ä‡ dziaĹ‚ania projektu.
+5. Zapisujemy i wysyĹ‚amy rozwiÄ…zanie konfliktu.
 
-Przykład dla konfliktu w README:
+PrzykĹ‚ad dla konfliktu w README:
 
 ```bash
 git add README.md
-git commit -m "Rozwiązanie konfliktu w README"
+git commit -m "RozwiÄ…zanie konfliktu w README"
 git push
 ```
 
-### 7. Zakończenie zadania
+### 7. ZakoĹ„czenie zadania
 
-Zadanie uznajemy za zakończone, gdy:
+Zadanie uznajemy za zakoĹ„czone, gdy:
 
-- Spełnia kryteria akceptacji określone w issue.
-- Aplikacja działa poprawnie.
-- Testy jednostkowe przechodzą.
-- Dokumentacja została uzupełniona.
-- Zmiany zostały sprawdzone i zatwierdzone przez inną osobę.
-- Pull Request został scalony z gałęzią `master`.
-- Product Owner zaakceptował wykonane zadanie.
+- SpeĹ‚nia kryteria akceptacji okreĹ›lone w issue.
+- Aplikacja dziaĹ‚a poprawnie.
+- Testy jednostkowe przechodzÄ….
+- Dokumentacja zostaĹ‚a uzupeĹ‚niona.
+- Zmiany zostaĹ‚y sprawdzone i zatwierdzone przez innÄ… osobÄ™.
+- Pull Request zostaĹ‚ scalony z gaĹ‚Ä™ziÄ… `master`.
+- Product Owner zaakceptowaĹ‚ wykonane zadanie.
 
-Po spełnieniu powyższych warunków przenosimy zadanie
-do kolumny „Zrobione” na tablicy projektu.
+Po speĹ‚nieniu powyĹĽszych warunkĂłw przenosimy zadanie
+do kolumny â€žZrobioneâ€ť na tablicy projektu.
 
-## Dokumentacja zespołu
+## Dokumentacja zespoĹ‚u
 
-- [Karta zespołu](karta-zespolu.md)
+- [Karta zespoĹ‚u](karta-zespolu.md)
 - [Karta sprintu](karta-sprintu.md)
-- [Członkowie zespołu](czlonkowie-zespolu.md)
+- [CzĹ‚onkowie zespoĹ‚u](czlonkowie-zespolu.md)
