@@ -3,16 +3,30 @@
 @page "/events"
 @using PanBilecik.Features.Events
 @inject EventStore Events
+@rendermode Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer
 
 <PageTitle>Lista wydarzeń</PageTitle>
 
 <h1>Nadchodzące wydarzenia</h1>
 
-@if (_events.Count == 0)
+<div class="mb-3">
+    <input type="search"
+           class="form-control"
+           aria-label="Szukaj wydarzenia po nazwie"
+           placeholder="Szukaj wydarzenia po nazwie..."
+           @bind="_searchTerm"
+           @bind:event="oninput" />
+</div>
+
+@if (!FilteredEvents.Any())
 {
     <div class="card">
         <div class="card-body text-center text-secondary py-5">
-            <p class="mb-0">Brak nadchodzących wydarzeń.</p>
+            <p class="mb-0">
+                @(_events.Count == 0
+                ? "Brak nadchodzących wydarzeń."
+                : "Nie znaleziono pasujących wydarzeń.")
+            </p>
         </div>
     </div>
 }
@@ -30,7 +44,7 @@ else
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var entry in _events)
+                    @foreach (var entry in FilteredEvents)
                     {
                         <tr>
                             <td>
@@ -51,6 +65,12 @@ else
 
 @code {
     private List<EventEntry> _events = new();
+    private string _searchTerm = string.Empty;
+
+    private IEnumerable<EventEntry> FilteredEvents =>
+        _events.Where(e => e.Name.Contains(
+            _searchTerm.Trim(),
+            StringComparison.OrdinalIgnoreCase));
 
     protected override void OnInitialized()
     {

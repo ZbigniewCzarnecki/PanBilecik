@@ -43,6 +43,10 @@ Lista wydarzeń dostępna jest na stronie głównej oraz pod adresem `/events`.
 - Sortowanie wydarzeń od najbliższego terminu.
 - Ukrywanie wydarzeń, które już się odbyły.
 - Przejście do szczegółów po kliknięciu nazwy wydarzenia.
+- Wyszukiwanie wydarzeń po fragmencie nazwy, bez rozróżniania wielkości liter.
+- Dynamiczne filtrowanie listy podczas wpisywania tekstu.
+- Wyświetlanie komunikatu w przypadku braku pasujących wydarzeń.
+- Wyczyszczenie pola wyszukiwania przywraca pełną listę nadchodzących wydarzeń.
 
 ### H2 - Szczegóły wydarzenia
 
