@@ -1,6 +1,10 @@
 @page "/login"
 @using System.ComponentModel.DataAnnotations
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
 @inject IConfiguration Configuration
+@inject NavigationManager Navigation
 
 <PageTitle>Logowanie</PageTitle>
 
@@ -40,18 +44,71 @@
 
 @code {
     [SupplyParameterFromForm]
-    private LoginModel Model { get; set; } = new();
+    private LoginModel Model { get; set; } = default!;
+
+    [SupplyParameterFromQuery(Name = "ReturnUrl")]
+    private string? ReturnUrl { get; set; }
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
 
     private string? _message;
     private bool _success;
 
-    private void HandleValidSubmit()
+    protected override void OnInitialized()
+    {
+        Model ??= new LoginModel();
+    }
+
+    private async Task HandleValidSubmit()
     {
         var expectedUsername = Configuration["Login:Username"];
         var expectedPassword = Configuration["Login:Password"];
 
-        _success = Model.Username == expectedUsername && Model.Password == expectedPassword;
-        _message = _success ? "Zalogowano." : "Nieprawidłowy login lub hasło.";
+        _success =
+            !string.IsNullOrEmpty(expectedUsername) &&
+            !string.IsNullOrEmpty(expectedPassword) &&
+            Model.Username == expectedUsername &&
+            Model.Password == expectedPassword;
+
+        if (!_success)
+        {
+            _message = "Nieprawidłowy login lub hasło.";
+            return;
+        }
+
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.Name, Model.Username)
+        };
+
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        var principal = new ClaimsPrincipal(identity);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal);
+
+        Navigation.NavigateTo(GetSafeReturnUrl(), forceLoad: true);
+    }
+
+    private string GetSafeReturnUrl()
+    {
+        if (string.IsNullOrEmpty(ReturnUrl))
+            return "/";
+
+        if (!ReturnUrl.StartsWith("/") ||
+            ReturnUrl.StartsWith("//") ||
+            ReturnUrl.Contains('\\') ||
+            ReturnUrl.Any(char.IsControl))
+        {
+            return "/";
+        }
+
+        return ReturnUrl;
     }
 
     public class LoginModel
