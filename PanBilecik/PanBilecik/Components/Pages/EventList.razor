@@ -27,20 +27,33 @@ else
                         <th>Data i godzina</th>
                         <th>Miejsce</th>
                         <th>Cena</th>
+                        <th>Dostępność</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var entry in _events)
                     {
-                        <tr>
+                        <tr class="@(entry.IsSoldOut ? "table-light text-secondary" : null)">
                             <td>
-                                <a href="@($"/events/{entry.Id}")">
+                                <a href="@($"/events/{entry.Id}")" class="@(entry.IsSoldOut ? "link-secondary" : null)">
                                     @entry.Name
                                 </a>
                             </td>
                             <td>@entry.Date.ToString("dd.MM.yyyy HH:mm")</td>
                             <td>@entry.Place</td>
                             <td class="price-tag">@entry.Price.ToString("0.00") zł</td>
+                            <td>
+                                @if (entry.IsSoldOut)
+                                {
+                                    <span class="badge bg-danger">Wyprzedane</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success-subtle text-success-emphasis">
+                                        Dostępne (@entry.TicketCount)
+                                    </span>
+                                }
+                            </td>
                         </tr>
                     }
                 </tbody>
