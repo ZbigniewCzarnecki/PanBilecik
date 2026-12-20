@@ -69,6 +69,25 @@ Po ponownym uruchomieniu aplikacji dodane wydarzenia zostajÄ… usuniÄ™te.
 DostÄ™p do zapisanych wydarzeĹ„ zapewnia `EventStore.GetAll()`,
 a do pojedynczego wydarzenia `EventStore.GetById()`.
 
+### Uwierzytelnianie i ochrona tras (#38)
+
+- Uwierzytelnianie użytkowników za pomocą Cookie Authentication.
+- Zachowanie stanu zalogowania pomiędzy żądaniami HTTP.
+- Automatyczne przekierowanie niezalogowanego użytkownika
+  do formularza logowania dla chronionych tras.
+- Powrót na pierwotną stronę po poprawnym zalogowaniu.
+- Weryfikacja adresu przekierowania w celu ochrony przed Open Redirect.
+- Możliwość zabezpieczania komponentów za pomocą atrybutu `[Authorize]`.
+
+Uruchomienie aplikacji z obsługą uwierzytelniania wymaga HTTPS:
+
+    dotnet dev-certs https --trust
+    dotnet run --project PanBilecik/PanBilecik --launch-profile https
+
+Mechanizm został zweryfikowany na tymczasowej stronie testowej.
+Zabezpieczenie docelowych stron zamówień i historii zamówień
+pozostaje do wykonania po ich udostępnieniu.
+
 ## Testy jednostkowe
 
 Testy znajdujÄ… siÄ™ w projekcie `PanBilecik.Tests`.
