@@ -10,7 +10,6 @@ public record EventEntry(
     string Description
 )
 {
-    // Na razie TicketCount to liczba wolnych biletów; zakup (H4) będzie ją zmniejszał.
     public bool IsSoldOut => TicketCount <= 0;
 }
 
@@ -40,6 +39,23 @@ public class EventStore
         lock (_lock)
         {
             return _events.ToArray();
+        }
+    }
+
+    public bool TryPurchaseTickets(Guid eventId, int requestedTickets)
+    {
+        lock (_lock)
+        {
+            var index = _events.FindIndex(e => e.Id == eventId);
+            if (index < 0)
+                return false;
+
+            var current = _events[index];
+            if (!TicketOrderValidator.CanPurchaseTickets(requestedTickets, current.TicketCount))
+                return false;
+
+            _events[index] = current with { TicketCount = current.TicketCount - requestedTickets };
+            return true;
         }
     }
 }
