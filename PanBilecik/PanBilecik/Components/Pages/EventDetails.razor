@@ -1,4 +1,5 @@
 @page "/events/{Id:guid}"
+@using PanBilecik
 @using PanBilecik.Features.Events
 @inject EventStore Events
 
@@ -38,8 +39,44 @@ else
 
             <p class="lead fs-6 text-body-secondary">@_event.Description</p>
 
-            @* Przycisk na razie nic nie robi, zakup dochodzi w sprincie 2 (H4). *@
-            <button type="button" class="btn btn-primary btn-lg px-4" disabled="@_event.IsSoldOut">Kup</button>
+            @if (!_event.IsSoldOut)
+            {
+                <hr class="my-4" />
+
+                <EditForm Model="OrderModel"
+                          FormName="order-tickets"
+                          OnSubmit="PlaceOrder"
+                          class="row g-3 align-items-end">
+                    <div class="col-auto">
+                        <label for="ticketQuantity" class="form-label">Liczba biletów</label>
+                        <InputNumber id="ticketQuantity"
+                                     class="form-control"
+                                     min="1"
+                                     max="@Math.Min(TicketOrderValidator.MaxTicketsPerOrder, _event.TicketCount)"
+                                     @bind-Value="OrderModel!.Quantity" />
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary btn-lg px-4">
+                            Zamów
+                        </button>
+                    </div>
+                </EditForm>
+            }
+
+            @if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                <div class="alert alert-danger mt-3 mb-0" role="alert">
+                    @_errorMessage
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(_successMessage))
+            {
+                <div class="alert alert-success mt-3 mb-0" role="status">
+                    @_successMessage
+                </div>
+            }
         </div>
     </div>
 }
@@ -48,7 +85,62 @@ else
     [Parameter]
     public Guid Id { get; set; }
 
-    private EventEntry? _event;
+    [SupplyParameterFromForm]
+    private OrderFormModel? OrderModel { get; set; }
 
-    protected override void OnParametersSet() => _event = Events.GetById(Id);
+    private EventEntry? _event;
+    private string? _errorMessage;
+    private string? _successMessage;
+
+    protected override void OnParametersSet()
+    {
+        OrderModel ??= new OrderFormModel();
+        _event = Events.GetById(Id);
+    }
+
+    private void PlaceOrder()
+    {
+        _errorMessage = null;
+        _successMessage = null;
+
+        _event = Events.GetById(Id);
+        if (_event is null || OrderModel is null)
+            return;
+
+        int quantity = OrderModel.Quantity;
+
+        if (!TicketOrderValidator.CanPurchaseTickets(quantity, _event.TicketCount))
+        {
+            if (quantity <= 0)
+            {
+                _errorMessage = "Liczba biletów musi być większa od 0.";
+            }
+            else if (quantity > TicketOrderValidator.MaxTicketsPerOrder)
+            {
+                _errorMessage = $"Jednorazowo możesz zamówić maksymalnie {TicketOrderValidator.MaxTicketsPerOrder} biletów.";
+            }
+            else
+            {
+                _errorMessage = $"Brak wystarczającej liczby wolnych biletów (dostępne: {_event.TicketCount}).";
+            }
+            return;
+        }
+
+        if (Events.TryPurchaseTickets(Id, quantity))
+        {
+            _event = Events.GetById(Id);
+            decimal totalCost = quantity * (_event?.Price ?? 0m);
+            _successMessage = $"Zamówiono {quantity} szt. (łącznie: {totalCost:0.00} zł).";
+            OrderModel = new OrderFormModel();
+        }
+        else
+        {
+            _errorMessage = "Nie udało się zrealizować zamówienia. Sprawdź dostępność biletów.";
+        }
+    }
+
+    private sealed class OrderFormModel
+    {
+        public int Quantity { get; set; } = 1;
+    }
 }
